@@ -1,0 +1,16 @@
+version: "3.8"
+services:
+  sample-node-logs:
+    build: .
+    container_name: sample-node-logs
+    ports:
+      - "4000:4000"
+    environment:
+      - OTEL_SERVICE_NAME=sample-node-logs
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://signoz-otel-collector:4317
+    networks:
+      - signoz-net
+
+networks:
+  signoz-net:
+    external: true
